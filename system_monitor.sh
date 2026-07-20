@@ -26,3 +26,21 @@ else
     echo "Disk usage is normal."
 fi
 
+############################################
+# Memory Usage
+############################################
+
+memory_usage=$(free | awk '/Mem:/ {printf("%.0f"), $3/$2*100}')
+
+echo ""
+echo "Memory Usage : ${memory_usage}%"
+
+if [ "$memory_usage" -ge "$MEMORY_THRESHOLD" ]
+then
+    echo "ALERT: Memory usage exceeded ${MEMORY_THRESHOLD}%"
+    echo "$(date) : ALERT - Memory usage ${memory_usage}%" >> "$LOG_FILE"
+else
+    echo "Memory usage is normal."
+fi
+
+
