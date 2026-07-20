@@ -43,4 +43,14 @@ else
     echo "Memory usage is normal."
 fi
 
+############################################
+# Top CPU Processes
+############################################
+
+echo ""
+echo "Top 5 CPU Consuming Processes"
+
+ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu | head -6
+
+
 
